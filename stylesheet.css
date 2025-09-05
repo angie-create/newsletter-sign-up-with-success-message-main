@@ -199,10 +199,36 @@ label {
   border-color: var(--color-blue-800);
 }
 
-.email-input.error {
-  border-color: var(--color-red);
-  background-color: rgba(255, 97, 85, 0.15);
-  color: var(--color-red);
+/* Override everything for error state including autofill */
+.form-group .email-input.error,
+.newsletter-form .email-input.error,
+.newsletter-form input.email-input.error,
+input.email-input.error:-webkit-autofill,
+input.email-input.error:-webkit-autofill:hover,
+input.email-input.error:-webkit-autofill:focus,
+input.email-input.error:-internal-autofill-selected {
+  border-radius: 8px !important;
+  border: 1px solid var(--color-red) !important;
+  background: #FFE7E6 !important;
+  background-color: #FFE7E6 !important;
+  color: var(--color-red) !important;
+  -webkit-box-shadow: 0 0 0 1000px #FFE7E6 inset !important;
+  -webkit-text-fill-color: var(--color-red) !important;
+}
+
+input.email-input.error,
+input.email-input.error:focus,
+input.email-input.error:active {
+  border: 3px solid red !important;
+  background-color: orange !important;
+  background: orange !important;
+  color: red !important;
+}
+
+input.email-input.error::placeholder,
+input.email-input.error:focus::placeholder {
+  color: red !important;
+  opacity: 1 !important;
 }
 
 .email-input::placeholder {
@@ -311,7 +337,32 @@ label {
   }
   
   .success-card {
-    display: none !important;
+    display: none;
+  }
+  
+  .success-card.show {
+    display: flex !important;
+    flex-direction: column;
+    border-radius: 0;
+    padding: 149px 24px 40px 24px;
+    min-height: 100vh;
+    max-width: none;
+    margin: 0;
+  }
+  
+  .success-card.show .success-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex: 1;
+  }
+  
+  .success-card.show .success-content p {
+    margin-bottom: auto;
+  }
+  
+  .success-card.show .dismiss-btn {
+    margin-top: auto;
   }
   
   .signup-card {
